@@ -37,17 +37,17 @@ body{background:#d9d1c7;color:var(--ink);font:500 15px/1.3 -apple-system,BlinkMa
 .fig canvas{position:absolute;left:0;bottom:0;width:100%;height:100%;opacity:0;transition:opacity .14s;pointer-events:none}
 .fig canvas.on{opacity:1}
 .fig::after{content:"";position:absolute;left:50%;bottom:-.9cqh;width:44%;height:2.6cqh;transform:translateX(-50%);background:radial-gradient(closest-side,var(--sh,rgba(60,45,30,.2)),transparent);z-index:-1}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg) scale(1,1)}25%{transform:translateY(-.9%) rotate(0deg) scale(.992,1.012)}50%{transform:translateY(0) rotate(1deg) scale(1.008,.992)}75%{transform:translateY(-.9%) rotate(0deg) scale(.992,1.012)}}
-.hop .bob{animation:hop .42s ease-out}
+@keyframes bob{0%,100%{transform:rotate(-.6deg) scale(1,1)}50%{transform:rotate(.6deg) scale(1.004,.996)}}
+.focus .fig .bob{animation:none}
 @keyframes hop{0%{transform:translateY(0) scale(1.06,.92)}18%{transform:translateY(0) scale(.95,1.06)}45%{transform:translateY(-5%) scale(.97,1.04)}75%{transform:translateY(0) scale(1.05,.94)}100%{transform:translateY(0) scale(1,1)}}
 .t-hop2 .bob{animation:hop2 1s ease-in-out}
 @keyframes hop2{0%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(0) scale(1.06,.93)}28%{transform:translateY(-5%) scale(.96,1.05)}46%{transform:translateY(0) scale(1.05,.94)}62%{transform:translateY(-4%) scale(.97,1.04)}80%{transform:translateY(0) scale(1.04,.95)}}
 .t-wiggle .bob{animation:wiggle .9s ease-in-out}
-@keyframes wiggle{0%,100%{transform:rotate(0)}15%{transform:rotate(-5deg)}35%{transform:rotate(5deg)}55%{transform:rotate(-4deg)}75%{transform:rotate(3deg)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg)}60%{transform:rotate(2deg)}}
 .t-lean-l .bob{animation:leanl 1.6s ease-in-out}
 .t-lean-r .bob{animation:leanr 1.6s ease-in-out}
-@keyframes leanl{0%,100%{transform:rotate(0) translateX(0)}30%,70%{transform:rotate(-6deg) translateX(-2%)}}
-@keyframes leanr{0%,100%{transform:rotate(0) translateX(0)}30%,70%{transform:rotate(6deg) translateX(2%)}}
+@keyframes leanl{0%,100%{transform:rotate(0) translateX(0)}30%,70%{transform:rotate(-3deg) translateX(-1%)}}
+@keyframes leanr{0%,100%{transform:rotate(0) translateX(0)}30%,70%{transform:rotate(3deg) translateX(1%)}}
 .panel{position:absolute;top:7cqh;right:2.6cqw;bottom:5cqh;width:37cqw;padding:2cqh;display:flex;flex-direction:column;gap:1.8cqh;border-radius:14px;background:rgba(255,255,255,.46);-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 24px 60px -28px rgba(60,40,20,.35),0 2px 6px rgba(60,40,20,.05);transform:translateX(112%);transition:transform .55s cubic-bezier(.2,.85,.2,1)}
 .ph{display:flex;align-items:center;justify-content:space-between;height:6cqh}
 .ic{width:6cqh;height:6cqh;border:0;background:none;padding:0;display:grid;place-items:center;color:var(--ink);cursor:pointer;border-radius:8px}
@@ -224,11 +224,6 @@ const ITEMS={
  bottom:[{id:'orig'},
   {id:'jeans',mat:'denim',c:'#557aa6'},{id:'lightJeans',mat:'denim',c:'#a9c1dc'},{id:'cordP',mat:'cord',c:'#c39556'},
   {id:'plaidP',mat:'tartan',c:'#8d8a86',c2:'#5a3a3a'},{id:'snowP',mat:'quilt',c:'#3c4e6a',gloss:.3},
-  {id:'blackLeg',fit:'slim',mat:'rib',c:'#2c2a2c'},{id:'creamLeg',fit:'slim',mat:'knit',c:'#efe4d1'},
-  {id:'pinkLeg',fit:'slim',mat:'velvet',c:'#e3a3b4',gloss:.3},{id:'rbLeg',fit:'slim',mat:'rib',m:'stripes',cols:RB},
-  {id:'lilacLeg',fit:'slim',mat:'knit',c:'#c8b6e3'},{id:'floralLeg',fit:'slim',mat:'cotton',c:'#e7efdf',m:'flowers',c2:'#f2a6b8'},
-  {id:'jegging',fit:'slim',mat:'denim',c:'#3f5f8a'},{id:'sweatSlim',fit:'slim',mat:'fleece',c:'#b9b5af'},
-  {id:'galaxyLeg',fit:'slim',mat:'cotton',c:'#27324f',m:'stars',c2:'#f7e7a3'},
   {id:'wideCord',fit:'wide',mat:'cord',c:'#d6b88a'},{id:'palazzo',fit:'wide',mat:'linen',c:'#f0e8d8'},
   {id:'bagDenim',fit:'wide',mat:'denim',c:'#7b9bc0'},{id:'sweatWide',fit:'wide',mat:'fleece',c:'#d8cec2'},
   {id:'satinWide',fit:'wide',mat:'satin',c:'#e9c9c9',gloss:.5},{id:'floralWide',fit:'wide',mat:'linen',c:'#e7efdf',m:'flowers',c2:'#f2a6b8'},
@@ -560,7 +555,7 @@ function thumb(t,it,s){const c=mk(240,240),x=c.getContext('2d');x.scale(2,2);
 /* ---------------- ui ---------------- */
 let ac;function blip(f=560){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+.09);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.18)}catch(e){}}
 function setView(s,v){v=(v+4)%4;state.view[s.k]=v;s.views.forEach((V,i)=>V.cv.classList.toggle('on',i===v));if(state.sel===s)[...$('views').children].forEach((d,i)=>d.classList.toggle('on',i===v))}
-function hop(s){s.el.classList.remove('hop');void s.el.offsetWidth;s.el.classList.add('hop')}
+function hop(s){}
 function layout(){SIS.forEach(s=>{const foc=state.sel===s,h=foc?62*(s.k==='ruiyun'?.9:1):52*s.h/594;s.el.style.height=h*(s.h+PAD)/s.h+'cqh';s.el.style.width=h*440/s.h+'cqh';s.el.style.left=(foc?31:s.home)+'cqw';s.el.style.bottom=(foc?13:16)+'cqh'});$('views').style.left='31cqw'}
 function open(s){if(state.sel===s)return;if(state.sel)state.sel.el.classList.remove('sel');state.sel=s;screen.classList.add('focus');s.el.classList.add('sel');renderAvas();renderGrid();setView(s,state.view[s.k]);layout();hop(s);blip(620)}
 function close(){if(state.sel)state.sel.el.classList.remove('sel');state.sel=null;screen.classList.remove('focus');layout();blip(420)}
@@ -647,16 +642,16 @@ const tick=()=>{const n=new Date();$('clock').textContent=n.getHours()+':'+Strin
 /* home screen: every few seconds a sister does something cute */
 (function(){
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- const T=['t-hop2','t-wiggle','t-lean'],ALL=T.concat(['t-lean-l','t-lean-r']);let last=-1;
+ const T=['t-wiggle','t-lean'],ALL=T.concat(['t-lean-l','t-lean-r']);let last=-1;
  function play(s,c){const e=s.el;e.classList.remove('hop');ALL.forEach(x=>e.classList.remove(x));void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),1800)}
  function tick(){
   if(!state.sel&&!document.hidden&&SIS.every(s=>s.el)){
-   let i=Math.random()*3|0;if(i===last)i=(i+1)%3;last=i;const t=T[i];
+   let i=Math.random()*2|0;if(i===last)i=(i+1)%2;last=i;const t=T[i];
    if(t==='t-lean'){play(SIS[0],'t-lean-r');play(SIS[1],'t-lean-l')}
    else if(Math.random()<.35){play(SIS[0],t);setTimeout(()=>play(SIS[1],t),220)}
    else play(SIS[Math.random()<.5?0:1],t);
   }
-  setTimeout(tick,2800+Math.random()*2600);
+  setTimeout(tick,4000+Math.random()*3500);
  }
  setTimeout(tick,1800);
 })();
