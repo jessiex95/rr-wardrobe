@@ -10,7 +10,7 @@ Built for my kids — optimized for their iPad screen size (landscape).
 
 - Two sister figures stand on a quiet, paper-toned backdrop. Tap one to zoom in.
 - Drag to turn her through front, side and back views.
-- Open the frosted-glass wardrobe panel and dress her up: tops and bottoms in different materials (knit, denim, corduroy, velvet, puffer, raincoat), shoes and boots, hair clips, hats and scarves — across all four seasons.
+- Open the frosted-glass wardrobe panel and dress her up: tops, dresses (princess ball gowns, a rainbow dress, sundresses and more) and bottoms in different materials (knit, denim, corduroy, velvet, puffer, raincoat), shoes and boots, hair clips, hats and scarves — across all four seasons.
 - It's icon-only on purpose, so no reading is needed. Her outfit and the backdrop are saved on the iPad.
 
 ## Where it comes from
