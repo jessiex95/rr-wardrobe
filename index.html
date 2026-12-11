@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <title>RR Wardrobe</title>
 <meta name="apple-mobile-web-app-title" content="RR Wardrobe">
-<meta name="claude:search" content="A dress-up game for kids shown inside a landscape iPad mockup. Two illustrated vinyl-toy sister figures stand on a warm neutral backdrop; tap one to zoom in, drag to turn her through front, side and back views, and mix and match four seasons of clothes in different materials (knit, denim, corduroy, velvet, puffer, raincoat), dresses, shoes and boots, hair clips, hats and scarves from an icon-only frosted-glass wardrobe panel.">
+<meta name="claude:search" content="A dress-up game for kids shown inside a landscape iPad mockup. Two illustrated vinyl-toy sister figures stand on a warm neutral backdrop; tap one to zoom in, drag to turn her through front, side and back views, and mix and match four seasons of clothes in different materials (knit, denim, corduroy, velvet, puffer, raincoat), shoes and boots, hair clips, hats and scarves from an icon-only frosted-glass wardrobe panel.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* VOICE occasion: a grown-up, quiet kids' toy; Apple / Airbnb restraint
@@ -37,9 +37,17 @@ body{background:#d9d1c7;color:var(--ink);font:500 15px/1.3 -apple-system,BlinkMa
 .fig canvas{position:absolute;left:0;bottom:0;width:100%;height:100%;opacity:0;transition:opacity .14s;pointer-events:none}
 .fig canvas.on{opacity:1}
 .fig::after{content:"";position:absolute;left:50%;bottom:-.9cqh;width:44%;height:2.6cqh;transform:translateX(-50%);background:radial-gradient(closest-side,var(--sh,rgba(60,45,30,.2)),transparent);z-index:-1}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.8%)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg) scale(1,1)}25%{transform:translateY(-.9%) rotate(0deg) scale(.992,1.012)}50%{transform:translateY(0) rotate(1deg) scale(1.008,.992)}75%{transform:translateY(-.9%) rotate(0deg) scale(.992,1.012)}}
 .hop .bob{animation:hop .42s ease-out}
-@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-4%)}}
+@keyframes hop{0%{transform:translateY(0) scale(1.06,.92)}18%{transform:translateY(0) scale(.95,1.06)}45%{transform:translateY(-5%) scale(.97,1.04)}75%{transform:translateY(0) scale(1.05,.94)}100%{transform:translateY(0) scale(1,1)}}
+.t-hop2 .bob{animation:hop2 1s ease-in-out}
+@keyframes hop2{0%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(0) scale(1.06,.93)}28%{transform:translateY(-5%) scale(.96,1.05)}46%{transform:translateY(0) scale(1.05,.94)}62%{transform:translateY(-4%) scale(.97,1.04)}80%{transform:translateY(0) scale(1.04,.95)}}
+.t-wiggle .bob{animation:wiggle .9s ease-in-out}
+@keyframes wiggle{0%,100%{transform:rotate(0)}15%{transform:rotate(-5deg)}35%{transform:rotate(5deg)}55%{transform:rotate(-4deg)}75%{transform:rotate(3deg)}}
+.t-lean-l .bob{animation:leanl 1.6s ease-in-out}
+.t-lean-r .bob{animation:leanr 1.6s ease-in-out}
+@keyframes leanl{0%,100%{transform:rotate(0) translateX(0)}30%,70%{transform:rotate(-6deg) translateX(-2%)}}
+@keyframes leanr{0%,100%{transform:rotate(0) translateX(0)}30%,70%{transform:rotate(6deg) translateX(2%)}}
 .panel{position:absolute;top:7cqh;right:2.6cqw;bottom:5cqh;width:37cqw;padding:2cqh;display:flex;flex-direction:column;gap:1.8cqh;border-radius:14px;background:rgba(255,255,255,.46);-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 24px 60px -28px rgba(60,40,20,.35),0 2px 6px rgba(60,40,20,.05);transform:translateX(112%);transition:transform .55s cubic-bezier(.2,.85,.2,1)}
 .ph{display:flex;align-items:center;justify-content:space-between;height:6cqh}
 .ic{width:6cqh;height:6cqh;border:0;background:none;padding:0;display:grid;place-items:center;color:var(--ink);cursor:pointer;border-radius:8px}
@@ -121,7 +129,7 @@ body{background:#d9d1c7;color:var(--ink);font:500 15px/1.3 -apple-system,BlinkMa
 .home-fab .fab-b .u{display:none}.home-fab .fab-b.undo .u{display:block}.home-fab .fab-b.undo .r{display:none}
 .home-fab .fab-b.undo{color:rgba(30,26,24,.85)}
 .focus .bgpick{opacity:0;transform:translateY(20%);pointer-events:none}
-@media (prefers-reduced-motion:reduce){.fig .bob,.bg i{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.fig .bob,.fig[class*=t-] .bob,.bg i{animation:none!important}}
 </style>
 
 <div class="ipad" aria-label="iPad mockup">
@@ -161,7 +169,7 @@ body{background:#d9d1c7;color:var(--ink);font:500 15px/1.3 -apple-system,BlinkMa
     <button class="tab on" data-t="top" aria-label="Tops and dresses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8.5 3.5 3.5 6l1.8 4.2 2.2-1v11.3h9V9.2l2.2 1L20.5 6l-5-2.5c-.7 1.3-2 2-3.5 2s-2.8-.7-3.5-2z"/></svg></button>
     <button class="tab" data-t="bottom" aria-label="Pants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 3.5h10l1.5 17h-4.8L12 10l-1.7 10.5H5.5z"/></svg></button>
     <button class="tab" data-t="shoes" aria-label="Shoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3.5 17v-6c0-2 1-3.5 3-3.5 1.5 0 2 1.5 4 1.5 3.5 0 7.5 2.5 9 5.5.4.8.5 1.6.5 2.5z"/><path d="M3.5 17h17v1.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/></svg></button>
-    <button class="tab" data-t="clip" aria-label="Hair clips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5v3M12 3v3.5M16 3.5v3"/><path d="M7.4 10.6c-1.1 3-.9 6.4 1.1 9.4M12 10.6c-.5 3-.3 6 .5 9.4M16.6 10.6c1.1 3 .9 6.4-1.1 9.4"/><rect x="5" y="6.4" width="14" height="4.4" rx="2.2" transform="rotate(-5 12 8.6)"/></svg></button>
+    <button class="tab" data-t="clip" aria-label="Hair bows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12C9.5 7.2 5.6 6.2 3.8 8c-1.5 1.6-1.5 6.4 0 8 1.8 1.8 5.7.8 8.2-4z"/><path d="M12 12c2.5-4.8 6.4-5.8 8.2-4 1.5 1.6 1.5 6.4 0 8-1.8 1.8-5.7.8-8.2-4z"/><path d="M10.6 14.2L8.6 20M13.4 14.2l2 5.8"/><circle cx="12" cy="12" r="1.5"/></svg></button>
     <button class="tab" data-t="acc" aria-label="Hats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 15.5C6 10.5 8.7 7 12 7s6 3.5 6 8.5"/><path d="M2.5 16.5c2-1 5.5-1.5 9.5-1.5s7.5.5 9.5 1.5c-2 1-5.5 1.5-9.5 1.5s-7.5-.5-9.5-1.5z"/></svg></button>
     <button class="tab" data-t="neck" aria-label="Necklaces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5C5 12.5 8 16.5 12 16.5S19 12.5 19.5 5"/><path d="M12 17.2l-2.3 2.6L12 22.2l2.3-2.4z"/></svg></button>
    </div>
@@ -198,23 +206,7 @@ const ITEMS={
   {id:'overLinen',k:'tee',fit:'loose',mat:'linen',c:'#f4efe6'},
   {id:'overFleece',k:'tee',fit:'loose',mat:'fleece',c:'#c9b8e3'},
   {id:'overKnit',k:'tee',fit:'loose',mat:'knit',c:'#efe6d6',m:'stripes',cols:['#efe6d6','#efe6d6','#d9a7a0']},
-  {id:'overDenim',k:'tee',fit:'loose',mat:'denim',c:'#8aa7c9',det:'denim'},
-  {id:'sundress',k:'dress',len:'knee',mat:'cotton',c:'#fff3d8',m:'flowers',c2:'#f4a3b5',skirt:'flare',legs:'skin'},
-  {id:'qipao',k:'dress',len:'knee',mat:'satin',c:'#f0c3c6',m:'blossom',c2:'#d97f8a',gloss:.55,det:'qipao',skirt:'aline',legs:'#f3ece2'},
-  {id:'velvet',k:'dress',len:'knee',mat:'velvet',c:'#8f1d2b',gloss:.3,det:'collar',skirt:'flare',legs:'#efe6dc'},
-  {id:'tutu',k:'dress',len:'short',mat:'cotton',c:'#f5d3df',m:'sparkle',skirt:'tutu',legs:'#faf6f2'},
-  {id:'tartan',k:'dress',len:'knee',mat:'tartan',c:'#7a2b2b',c2:'#2e3d52',skirt:'pleat',legs:'#2f3846'},
-  {id:'blueRuffle',k:'dress',len:'midi',src:'img/blue-bodice.jpg',src2:'img/blue-skirt.jpg',c:'#b4ccec',c2:'#c3d6f0',ts:210,skirt:'ruffle',gloss:.25,legs:'#f4f0ea'},
-  {id:'mintDress',k:'dress',len:'knee',mat:'linen',c:'#bfe3d2',m:'dots',c2:'#ffffff',skirt:'tier',legs:'skin'},
-  {id:'ribSheath',k:'dress',len:'knee',mat:'rib',c:'#d9a7a0',skirt:'sheath',legs:'#e9cfc8'},
-  {id:'satinSlip',k:'dress',len:'midi',mat:'satin',c:'#c9b7e0',gloss:.6,skirt:'sheath',legs:'skin'},
-  {id:'sequinMini',k:'dress',len:'short',mat:'sequin',c:'#e8b7c8',gloss:.5,skirt:'sheath',legs:'skin'},
-  {id:'swingLinen',k:'dress',len:'knee',mat:'linen',c:'#e9d9bd',skirt:'swing',legs:'skin'},
-  {id:'gingDress',k:'dress',len:'knee',mat:'gingham',c:'#f4f4ee',c2:'#7da6d9',skirt:'flare',legs:'skin'},
-  {id:'denimPina',k:'dress',len:'knee',mat:'denim',c:'#6f90b8',skirt:'aline',det:'denim',legs:'#f1ebe3'},
-  {id:'sweaterDress',k:'dress',len:'knee',mat:'knit',c:'#c9b0a0',skirt:'swing',legs:'#6f5246'},
-  {id:'maxiFlower',k:'dress',len:'maxi',mat:'cotton',c:'#fbeee6',m:'flowers',c2:'#d98a9b',skirt:'flare',legs:'skin'},
-  {id:'sageMaxi',k:'dress',len:'maxi',mat:'linen',c:'#b9c9b0',skirt:'swing',legs:'skin'}],
+  {id:'overDenim',k:'tee',fit:'loose',mat:'denim',c:'#8aa7c9',det:'denim'}],
  bottom:[{id:'orig'},
   {id:'jeans',mat:'denim',c:'#557aa6'},{id:'lightJeans',mat:'denim',c:'#a9c1dc'},{id:'cordP',mat:'cord',c:'#c39556'},
   {id:'plaidP',mat:'tartan',c:'#8d8a86',c2:'#5a3a3a'},{id:'snowP',mat:'quilt',c:'#3c4e6a',gloss:.3},
@@ -630,6 +622,22 @@ const tick=()=>{const n=new Date();$('clock').textContent=n.getHours()+':'+Strin
   renderAll(s);const hd=V.meta.head,fc=mk(160,160),fx=fc.getContext('2d');fx.fillStyle='#efe6db';fx.fillRect(0,0,160,160);fx.drawImage(V.cv,(hd.x-hd.w*.62)*2,(hd.top-4+PAD)*2,hd.w*1.24*2,hd.w*1.24*2,0,0,160,160);s.face=fc.toDataURL();
   bindDrag(s);setView(s,0)}
  $('load').remove();layout();
+})();
+/* home screen: every few seconds a sister does something cute */
+(function(){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const T=['t-hop2','t-wiggle','t-lean'],ALL=T.concat(['t-lean-l','t-lean-r']);let last=-1;
+ function play(s,c){const e=s.el;e.classList.remove('hop');ALL.forEach(x=>e.classList.remove(x));void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),1800)}
+ function tick(){
+  if(!state.sel&&!document.hidden&&SIS.every(s=>s.el)){
+   let i=Math.random()*3|0;if(i===last)i=(i+1)%3;last=i;const t=T[i];
+   if(t==='t-lean'){play(SIS[0],'t-lean-r');play(SIS[1],'t-lean-l')}
+   else if(Math.random()<.35){play(SIS[0],t);setTimeout(()=>play(SIS[1],t),220)}
+   else play(SIS[Math.random()<.5?0:1],t);
+  }
+  setTimeout(tick,2800+Math.random()*2600);
+ }
+ setTimeout(tick,1800);
 })();
 }
 </script>
