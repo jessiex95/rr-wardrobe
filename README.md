@@ -1,6 +1,6 @@
 # RR Wardrobe
 
-An iPad dress-up game for two sisters — mix and match four seasons of clothes on their own little figures.
+An iPad dress-up game for two sisters who love dress up in real life— mix and match clothes on their own little figures.
 
 Built for my kids — optimized for their iPad screen size (landscape).
 
